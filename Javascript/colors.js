@@ -1,4 +1,13 @@
+/**
+ * @file colors.js
+ * 
+ * Copyright 2026 Lebbex. All rights reserved.
+ * Licensed under the LXON Developer License (https://lxon.lebbex.com/license).
+ * See the LICENSE file for the full notice.
+ */
+
 import { inspect } from "util"
+
 
 /**
  * Represents a sRGB color value, optionally in linear light and/or
