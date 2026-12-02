@@ -8,7 +8,7 @@ This project's source code is proprietary and cannot be used, distributed, modif
 
 The overall combinations of syntax rules, in whole or in part, unique and identifiable to this serialization format, are also forbidden from being reused in any products.
 
-A future EULA may be put in place to allow usage and distribution, which is the main reason this repository is public, although this isn't guaranteed. Think of this as more of a public showcase, look but don't touch.
+A future License will be put in place to allow usage and distribution, which is the main reason this repository is public, although this isn't guaranteed. Think of this as more of a public showcase, look but don't touch.
 
 ## Goals
 
