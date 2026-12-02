@@ -1,12 +1,14 @@
 LXON Developer License
 
-The full license is published at https://lxon.lebbex.com/license
+The full current license is published at https://lxon.lebbex.com/license
 
 Version in effect when this package was published: 0.1
-Archived copy of that version: https://lxon.lebbex.com/license/0.1
+A copy can be found at: https://lxon.lebbex.com/license/0.1
 
-Under Section 12 of the license, the version that applies to a product depends
-on its release date. Check the live page before releasing any new or
-modified product.
+The version that applies to a shipped product depends on its release date.
+A shipped product uses the latest version of the license at the time of release.
+An update to an existing product consists of a new shipped product.
+Check the current license before shipping any new, modified or updated product.
+Using the package 
 
 Contact: lxon@lebbex.com

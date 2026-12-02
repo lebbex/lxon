@@ -2,15 +2,17 @@
   "name": "lebbex",
   "version": "1.2.0",
   "description": "The official implementation of LXON by Lebbex for JavaScript.",
+  "homepage": "https://lxon.lebbex.com",
   "main": "Javascript/lxon.js",
   "files": [
-    "Javascript"
+  "Javascript/lxon.js",
+  "Javascript/parser.js"
   ],
   "keywords": [],
   "author": "Nicholas (Jasper) Birla-Eliade",
-  "license": "Apache-2.0",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lebbex/LXON.git"
+    "url": "https://github.com/lebbex/lxon.git"
   }
 }

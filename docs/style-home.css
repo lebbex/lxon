@@ -99,7 +99,7 @@
 }
 
 @media (max-width: 210px) {
-    .nav-editor {
+    .nav-tools {
         display: none !important;
     }
 }
