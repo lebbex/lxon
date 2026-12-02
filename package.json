@@ -5,11 +5,26 @@
   "homepage": "https://lxon.lebbex.com",
   "main": "Javascript/lxon.js",
   "files": [
-  "Javascript/lxon.js",
-  "Javascript/parser.js"
+    "Javascript/lxon.js",
+    "Javascript/parse.js",
+    "JavaScript/stringify.js",
+    "JavaScript/numerics.js",
+    "JavaScript/colors.js",
+    "JavaScript/vectors.js"
   ],
   "keywords": [],
-  "author": "Nicholas (Jasper) Birla-Eliade",
+  "author": {
+    "name": "Lebbex",
+    "email": "lxon@lebbex.com",
+    "url": "https://lebbex.com"
+  },
+  "contributors": [
+    {
+      "name": "Nicholas (Jasper) Birla-Eliade",
+      "email": "nick@lebbex.com",
+      "url": "https://nj.gallery"
+    }
+  ],
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",

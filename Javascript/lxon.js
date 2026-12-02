@@ -17,7 +17,7 @@
 
 
 import { ColorSRGB, ColorProfiled } from "./color.js";
-import { Enum, Doodad } from "./types.js";
+import { Vector } from "./vectors.js";
 import { parse, parseFile } from "./parse.js";
 import { stringify, stringifyFile, stringifyInline, stringifyFileInline } from "./stringify.js";
 

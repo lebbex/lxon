@@ -10,7 +10,7 @@ import fs from "fs";
 
 import { ColorSRGB, ColorProfiled } from "./color.js";
 import { Monetary } from "./numerics.js";
-import { Enum, Doodad } from "./types.js";
+import { Vector } from "./vectors.js";
 
 
 
@@ -60,7 +60,7 @@ function parseFile(fileName) {
 		case "{": nextChar(); return parseObject();
 		case "[": nextChar(); return parseArray();
 		case "(": nextChar(); return parseMap();
-		default: return parseDoodad();
+		default: return parseVector();
 	}
 }
 
@@ -77,7 +77,7 @@ function parse(str) {
 		case "{": nextChar(); return parseObject();
 		case "[": nextChar(); return parseArray();
 		case "(": nextChar(); return parseMap();
-		default: return parseDoodad();
+		default: return parseVector();
 	}
 }
 
@@ -147,23 +147,23 @@ function parseObjectPairWasNewline() {
 
 
 
-// -------------------- Parse Doodad --------------------
+// -------------------- Parse Vector --------------------
 
-function parseDoodad() {
+function parseVector() {
 	depth++;
 	let temp;
 	let finalObj = {};
-	temp = parseDoodadPair();
+	temp = parseVectorPair();
 	while (temp[0]) {
 		finalObj[temp[1]] = temp[2];
-		if (wasNewline) temp = parseDoodadPairWasNewline();
-		else temp = parseDoodadPair();
+		if (wasNewline) temp = parseVectorPairWasNewline();
+		else temp = parseVectorPair();
 	}
-	depth--; return new Doodad(finalObj);
+	depth--; return new Vector(finalObj);
 }
 
 
-function parseDoodadPair() {
+function parseVectorPair() {
 	let thisDepth = 0;
 	let newline = false;
 	while (ch === " ") nextChar();  // Skips all spaces
@@ -181,11 +181,11 @@ function parseDoodadPair() {
 	if (thisDepth < depth && newline) { wasNewline = true; return [false]; } // Checks depth if on a new line
 	while (chi < tempI) nextChar();
 	nextChar();
-	return [true, tempCh, parseValue(`Doodad (key is ${tempCh})`)];
+	return [true, tempCh, parseValue(`Vector (key is ${tempCh})`)];
 }
 
 
-function parseDoodadPairWasNewline() {
+function parseVectorPairWasNewline() {
 	let thisDepth = 0;
 	let tempI = chi;
 	let tempCh = ch;
@@ -201,7 +201,7 @@ function parseDoodadPairWasNewline() {
 	wasNewline = false;
 	while (chi < tempI) nextChar();
 	nextChar();
-	return [true, tempCh, parseValue(`Doodad (key is ${tempCh})`)];
+	return [true, tempCh, parseValue(`Vector (key is ${tempCh})`)];
 }
 
 
@@ -881,7 +881,7 @@ function parseValue(container) {
 		default:
 			if (ch >= "0" && ch <= "9") return parseNumber();
 			if (ch === ".") return parseNumber();
-			return parseDoodad(); // Catch all exception
+			return parseVector(); // Catch all exception
 	}
 }
 

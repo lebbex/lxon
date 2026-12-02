@@ -10,7 +10,7 @@ import fs from "fs";
 
 import { ColorSRGB, ColorProfiled } from "./color.js";
 import { Monetary } from "./numerics.js";
-import { Enum, Doodad } from "./types.js";
+import { Vector } from "./vectors.js";
 
 
 // -------------------- Variable Declarations --------------------
@@ -34,14 +34,14 @@ function stringify(obj, newlineAfterContainers = true, newlineAtEnd = true) {
 	} else if (Array.isArray(obj)) {
 		file = ["["];
 		writeArray(obj);
-	} else if (obj instanceof Doodad) {
+	} else if (obj instanceof Vector) {
 		file = [];
-		writeDoodad(obj)
+		writeVector(obj)
 	} else if (typeof obj === "object" && obj !== null) {
 		file = ["{"];
 		writeObject(obj)
 	} else {
-		throw new Error("Invalid root container. Must be of type Object, Array, Map or lxon.Doodad")
+		throw new Error("Invalid root container. Must be of type Object, Array, Map or lxon.Vector")
 	}
 	if (newlineAtEnd) {
 		if (file.at(-1) !== "\n") file.push("\n");
@@ -115,7 +115,6 @@ function writeArray(arr) {
 			else if (value instanceof LinearColor) continue;
 			else if (value instanceof Uint8Array) continue;
 			else if (value instanceof ColorSRGB) continue;
-			else if (value instanceof Enum) continue;
 			inline = false;
 			break;
 		}
@@ -137,9 +136,9 @@ function writeArray(arr) {
 
 
 
-// -------------------- Stringify Doodad --------------------
+// -------------------- Stringify Vector --------------------
 
-function writeDoodad(obj, wasDoodad) {
+function writeVector(obj, wasVector) {
 	wasNewline = false;
 	depth++;
 	const entries = Object.entries(obj.obj)
@@ -161,7 +160,7 @@ function writeDoodad(obj, wasDoodad) {
 			break;
 		}
 	}
-	if (!wasDoodad) file.push(" ");
+	if (!wasVector) file.push(" ");
 	let i = 0;
 	if (len > 0) {
 		const [firstKey, firstValue] = entries[0];
@@ -187,26 +186,22 @@ function writeDoodad(obj, wasDoodad) {
 const keyTypes = [
 	"", //  0 Number
 	"&", // 1 Date
-	"@", // 2 Keybind (Symbol)
-	":", // 3 Boolean
-	'"', // 4 String
-	"",  // 5 Enum
-	"",  // 6 Color SRGB
-	""   // 7 Color Profiled
+	":", // 2 Boolean
+	'"', // 3 String
+	"",  // 4 Color SRGB
+	""   // 5 Color Profiled
 ]
 
 
 function getKeyType(key) {
 	if (typeof key === 'number') return 0;
-	if (typeof key === 'string') return 4;
+	if (typeof key === 'string') return 3;
 	if (key instanceof Date) return 1;
-	if (typeof key === 'symbol') return 2;
-	if (typeof key === 'boolean') return 3;
-	if (key instanceof ColorSRGB) return 6;
-	if (key instanceof ColorProfiled) return 7;
-	if (key instanceof Enum) return 5;
+	if (typeof key === 'boolean') return 2;
+	if (key instanceof ColorSRGB) return 4;
+	if (key instanceof ColorProfiled) return 5;
 	if (key instanceof Monetary) return key.currency;
-	throw new Error("Invalid map key type. Must be of type String, Number, Bool, Date, Monetary, Color, Keybind or Enum.")
+	throw new Error("Invalid map key type. Must be of type String, Number, Bool, Date, Monetary, ColorSRGB or ColorProfiled.")
 }
 
 
@@ -337,7 +332,7 @@ function writeColon(value, inline) {
 }
 
 
-function writeValue(value, inline, last, wasArray = false, wasDoodad = false) {
+function writeValue(value, inline, last, wasArray = false, wasVector = false) {
 	const end = last ? "" : (inline ? " " : "\n");
 	switch (typeof value) {
 		case "string":
@@ -391,8 +386,8 @@ function writeValue(value, inline, last, wasArray = false, wasDoodad = false) {
 				writeMap(value);
 				if (end.length > 0) file.push(end);
 			}
-			else if (value instanceof Doodad) { // Doodad
-				writeDoodad(value, wasDoodad);
+			else if (value instanceof Vector) { // Vector
+				writeVector(value, wasVector);
 				if (end.length > 0) file.push(end);
 			}
 			else {
@@ -525,12 +520,12 @@ function stringifyInline(obj) {
 		writeMapInline(obj);
 	} else if (Array.isArray(obj)) {
 		writeArrayInline(obj);
-	} else if (obj instanceof Doodad) {
-		writeDoodadInline(obj)
+	} else if (obj instanceof Vector) {
+		writeVectorInline(obj)
 	} else if (typeof obj === "object" && obj !== null) {
 		writeObjectInline(obj)
 	} else {
-		throw new Error("Invalid root container. Must be of type Object, Array, Map or lxon.Doodad")
+		throw new Error("Invalid root container. Must be of type Object, Array, Map or lxon.Vector")
 	}
 	return file.join("");
 }
@@ -594,9 +589,9 @@ function writeArrayInline(arr) {
 
 
 
-// -------------------- Stringify Doodad --------------------
+// -------------------- Stringify Vector --------------------
 
-function writeDoodadInline(obj) {
+function writeVectorInline(obj) {
 	depth++;
 	const entries = Object.entries(obj.obj)
 	const len = entries.length;
@@ -720,8 +715,8 @@ function writeValueInline(value, wasString = false, willString = false) {
 			else if (value instanceof Map) { // Map
 				writeMapInline(value);
 			}
-			else if (value instanceof Doodad) { // Doodad
-				writeDoodadInline(value);
+			else if (value instanceof Vector) { // Vector
+				writeVectorInline(value);
 			}
 			else {
 				writeObjectInline(value); // Object

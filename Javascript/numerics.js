@@ -82,3 +82,6 @@ class Monetary {
         return this.number.toString();
     }
 }
+
+
+export { Monetary };
